@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Marie-Margot Couture: Project Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%A4%8D%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<!-- GLOSSED: named, source, comparison group, listing, spot, click from Google -->
+<style>
+  :root{
+    --ground:#f4f5f6; --card:#ffffff; --ink:#2b2b2d; --muted:#5f6063;
+    --primary:#007a95; --primary-soft:#e3f1f4; --silver:#c9cccf; --accent:#9a7b4f;
+    --accent-soft:#f3ede4; --line:#e2e4e6;
+    --shadow:0 1px 2px rgba(43,43,45,.04),0 8px 26px rgba(43,43,45,.07);
+    --head:'Jost',Arial,sans-serif;
+    --sans:'Mulish',Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#18191b; --card:#222326; --ink:#ececed; --muted:#a3a5a8;
+      --primary:#4fb8cf; --primary-soft:#1c2c30; --silver:#3c3e42;
+      --accent:#c9a874; --accent-soft:#2a2419; --line:#303236;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px;}
+  a{color:var(--primary);}
+
+  .masthead{background:linear-gradient(135deg,#2b2b2d,#3d3f43);color:#f7f8f9;
+    border-radius:0 0 20px 20px;padding:38px 30px 30px;margin-bottom:26px;position:relative;overflow:hidden;}
+  .masthead::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+    border:1px solid rgba(0,159,195,.35);}
+  .eyebrow{font-family:var(--head);font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+    color:rgba(247,248,249,.7);margin:0 0 12px;}
+  .masthead h1{font-family:var(--head);font-weight:500;font-size:clamp(28px,5.2vw,42px);
+    margin:0;line-height:1.08;letter-spacing:.02em;text-wrap:balance;}
+  .masthead .sub{margin:9px 0 18px;color:rgba(247,248,249,.86);font-size:15px;}
+  .status{display:inline-flex;align-items:center;gap:8px;background:rgba(247,248,249,.12);
+    border:1px solid rgba(247,248,249,.28);color:#f7f8f9;padding:6px 13px;border-radius:100px;
+    font-size:12.5px;letter-spacing:.03em;}
+  .dot{width:8px;height:8px;border-radius:50%;background:#009fc3;box-shadow:0 0 0 4px rgba(0,159,195,.25);}
+
+  section{margin:30px 0;}
+  .label{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);
+    font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px;}
+  .label::after{content:"";height:1px;flex:1;background:var(--line);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);}
+
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+  @media (max-width:700px){.timeline{grid-template-columns:1fr;}}
+  .milestone{padding:18px;}
+  .m-ico{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;margin-bottom:11px;}
+  .m-done .m-ico{background:var(--primary);color:#fff;}
+  .m-next .m-ico{background:transparent;border:2px dashed var(--silver);color:var(--muted);}
+  .m-date{font-size:12px;color:var(--muted);letter-spacing:.03em;}
+  .m-title{font-family:var(--head);font-weight:500;font-size:19px;margin:2px 0 4px;}
+  .m-note{font-size:13px;color:var(--muted);}
+  .m-tag{display:inline-block;margin-top:9px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px;}
+  .m-done .m-tag{background:var(--primary-soft);color:var(--primary);}
+  .m-next .m-tag{background:var(--accent-soft);color:var(--accent);}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media (max-width:700px){.metrics{grid-template-columns:repeat(2,1fr);}}
+  .metric{padding:18px 14px;text-align:center;}
+  .metric .n{font-family:var(--head);font-weight:500;font-size:32px;line-height:1;color:var(--primary);
+    font-variant-numeric:tabular-nums;}
+  .metric .k{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.02em;}
+
+  .panel{padding:6px 4px;}
+  .row{display:flex;gap:12px;padding:13px 16px;align-items:flex-start;}
+  .row + .row{border-top:1px solid var(--line);}
+  .check{flex:none;width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;}
+  .row b{font-weight:700;}
+  .row .s{color:var(--muted);}
+
+  .quote{padding:18px 18px 6px;}
+  .quote .big{font-family:var(--head);font-weight:500;font-size:20px;line-height:1.35;}
+  .quote .big em{color:var(--primary);font-style:normal;}
+  .tablewrap{overflow-x:auto;}
+  .mtable{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;min-width:500px;}
+  .mtable th,.mtable td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  .mtable th{font-family:var(--head);font-weight:500;font-size:12.5px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;}
+  .mtable td.v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .win{color:var(--primary);}
+  .watch{padding:14px 18px;}
+  .watch p{margin:0 0 10px;font-size:14.5px;}
+  .note{padding:10px 18px 14px;font-size:13px;color:var(--muted);}
+  .lead{padding:2px 18px 8px;margin:0;font-size:13.5px;color:var(--muted);}
+
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;padding:16px 18px 4px;gap:12px;flex-wrap:wrap;}
+  .progress-head .t{font-family:var(--head);font-weight:500;font-size:19px;}
+  .progress-head .c{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .bar{height:7px;background:var(--primary-soft);border-radius:100px;margin:10px 18px 6px;overflow:hidden;}
+  .bar > i{display:block;height:100%;width:0;background:var(--primary);border-radius:100px;transition:width .35s ease;}
+  .item{display:flex;gap:12px;align-items:flex-start;padding:12px 18px;border-top:1px solid var(--line);cursor:pointer;}
+  .item input{appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin:3px 0 0;
+    border:1.5px solid var(--silver);border-radius:5px;background:var(--card);cursor:pointer;position:relative;transition:.15s;}
+  .item input:checked{background:var(--primary);border-color:var(--primary);}
+  .item input:checked::after{content:"\2713";position:absolute;inset:0;color:#fff;font-size:12px;
+    display:flex;align-items:center;justify-content:center;}
+  .item .txt{font-size:14.5px;}
+  .item .txt .d{display:block;color:var(--muted);font-size:13px;margin-top:2px;}
+  .item.checked .txt{text-decoration:line-through;text-decoration-color:var(--silver);color:var(--muted);}
+
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:40px;}
+  .foot .rp{font-family:var(--head);font-size:16px;letter-spacing:.08em;color:var(--primary);margin-bottom:5px;}
+</style>
+
+<div class="masthead">
+  <p class="eyebrow">Red Pin Geek</p>
+  <h1>Marie-Margot Couture</h1>
+  <p class="sub">Your website, and how brides and AI assistants find you &nbsp;&middot;&nbsp; for Maggie</p>
+  <span class="status"><span class="dot"></span> 90-day results in &nbsp;&middot;&nbsp; 3 December 2026</span>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <p class="label">The short version</p>
+    <div class="card quote">
+      <div class="big">Three months ago, AI assistants only knew you if a bride already typed your name.
+      Today they <em>recommend you to brides who have never heard of you</em>, and they quote your real
+      price, $4,500 with a matching veil.</div>
+      <p class="note" style="padding:12px 0 14px;">Google itself has not moved yet, and the details of
+      that are below too. Bridal is a long decision, often a year or more, which is why we agreed to
+      measure at 90 days rather than 30.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Timeline</p>
+    <div class="timeline">
+      <div class="card milestone m-done">
+        <div class="m-ico">&#10003;</div>
+        <div class="m-date">4 September 2026</div>
+        <div class="m-title">We started</div>
+        <div class="m-note">Before a single page changed, we recorded exactly how AI assistants and Google
+        saw you, so there would be a fair before and after.</div>
+        <span class="m-tag">Complete</span>
+      </div>
+      <div class="card milestone m-done">
+        <div class="m-ico">&#10003;</div>
+        <div class="m-date">24 September 2026</div>
+        <div class="m-title">Your new gown page went live</div>
+        <div class="m-note">Design Your Own Wedding Gown, at your real price, plus a refreshed home page
+        and every page given its own proper title.</div>
+        <span class="m-tag">Complete</span>
+      </div>
+      <div class="card milestone m-done">
+        <div class="m-ico">&#10003;</div>
+        <div class="m-date">October 2026</div>
+        <div class="m-title">Reviews, stories and the Path Finder</div>
+        <div class="m-note">Your brides&rsquo; reviews on your own pages, Brandi&rsquo;s before and after,
+        and a tap-through guide that points each bride to the right service.</div>
+        <span class="m-tag">Complete</span>
+      </div>
+      <div class="card milestone m-done">
+        <div class="m-ico">&#10003;</div>
+        <div class="m-date">13 November 2026</div>
+        <div class="m-title">Booking reaches your phone</div>
+        <div class="m-note">Your booking page and your phone calendar now talk to each other, so a
+        fitting you add closes that time to brides. Handover guide sent the same day.</div>
+        <span class="m-tag">Complete</span>
+      </div>
+      <div class="card milestone m-done">
+        <div class="m-ico">&#10003;</div>
+        <div class="m-date">3 December 2026</div>
+        <div class="m-title">90-day results</div>
+        <div class="m-note">The same questions asked of the same AI assistants as on day one. This page.</div>
+        <span class="m-tag">Complete</span>
+      </div>
+      <div class="card milestone m-next">
+        <div class="m-ico">&rarr;</div>
+        <div class="m-date">22 and 23 December 2026</div>
+        <div class="m-title">Inquiries and Google, page by page</div>
+        <div class="m-note">How many brides wrote to you, and how your gown page itself is doing in Google.</div>
+        <span class="m-tag">Next</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Where you started, and where you are now</p>
+    <div class="metrics">
+      <div class="card metric"><div class="n">8<span style="font-size:19px">/48</span></div><div class="k">Answers to brides who don&rsquo;t know you yet that use your website <span style="opacity:.7">(was 0)</span></div></div>
+      <div class="card metric"><div class="n">18<span style="font-size:19px">/60</span></div><div class="k">All answers about your work that use your website <span style="opacity:.7">(was 6)</span></div></div>
+      <div class="card metric"><div class="n">$4,500</div><div class="k">The price AI assistants now quote for you <span style="opacity:.7">(was $2,400 to $2,500)</span></div></div>
+      <div class="card metric"><div class="n">13<span style="font-size:19px">/13</span></div><div class="k">Pages with their own title <span style="opacity:.7">(was 3 of 17)</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">What you have noticed</p>
+    <div class="card">
+      <div class="panel">
+        <div class="row"><span class="check">&middot;</span><div><b>You told Andrea in October that bookings and inquiries were ahead of a normal autumn.</b>
+        <span class="s">That is the number that matters most, and it is yours, not ours. Since then a custom
+        bride and an alterations bride have both come in, the second one through the website. Your forms
+        now ask every bride &ldquo;How did you hear about us?&rdquo;, so from here on each inquiry tells us
+        its own story. We will count them, by date only, on 22 December.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">What the AI results say, 2 December</p>
+    <div class="card">
+      <div class="panel">
+
+        <div class="row"><span class="check">&middot;</span><div><b>Brides who have never heard of you are now being pointed to you.</b>
+        <span class="s">On day one, every single time an assistant used your website, the bride had typed your
+        name or Maggie&rsquo;s. On the eight questions a stranger would ask, such as &ldquo;where can I get a
+        custom wedding dress made in Denver&rdquo; or &ldquo;who can restyle my mother&rsquo;s dress&rdquo;,
+        your website was a <b>source</b> 0 times out of 48. Today it is <b>8 out of 48</b>, and the page they read is
+        mostly your new gown page.</span></div></div>
+
+        <div class="row"><span class="check">&middot;</span><div><b>The comparison group says this is your pages, not luck.</b>
+        <span class="s">We also ask five Denver bridal questions we deliberately did NOT write for: bridesmaid
+        dresses, mother of the bride, veils, cleaning and preservation, and same-day dresses. That is the
+        <b>comparison group</b>. If the assistants had simply started liking you more on their own, those
+        would have moved too. They stayed at <b>0 out of 30</b>, exactly where they started.</span></div></div>
+
+        <div class="row"><span class="check">&middot;</span><div><b>They now describe you the way you would describe yourself.</b>
+        <span class="s">Asked for &ldquo;a very personal one-on-one design experience,&rdquo; one assistant now
+        answers: &ldquo;start with Marie-Margot Couture,&rdquo; and goes on to describe your design meeting
+        and your sketch. Asked for a custom dress under $5,000, it lists you first: &ldquo;True custom gowns
+        start at $4,500, including a matching veil.&rdquo; On day one the first of those answers mentioned you without reading your site, and the second did not mention you at all.</span></div></div>
+
+        <div class="row"><span class="check">&middot;</span><div><b>Your new price reached them, and that cost you one answer on purpose.</b>
+        <span class="s">In September, Google&rsquo;s AI recommended you first for &ldquo;a custom wedding dress
+        under $3,000,&rdquo; quoting the old $2,500. We wrote down then that this answer should fade once your
+        page said $4,500, because you no longer serve that budget. It did, in exactly that way. Google&rsquo;s AI
+        now says custom design &ldquo;like Marie-Margot Couture, which starts around $4,500&rdquo; is above that
+        budget. Brides who see you are now seeing your real number.</span></div></div>
+
+        <div class="row"><span class="check">&middot;</span><div><b>What has not moved yet, said plainly.</b>
+        <span class="s">The argument you make best, that a made-to-measure gown can cost less than a designer
+        gown plus $1,000 in alterations, is not in any assistant&rsquo;s answer yet: 0 of 6, both before and now.
+        Nor is &ldquo;is a $4,500 custom gown worth it.&rdquo; That is the next thing to write, in your words.
+        One assistant, Google&rsquo;s Gemini, still tells your story from magazine articles rather than your
+        own site, and most of the gains are on one assistant, Perplexity. So this is a strong start, not a
+        finished job.</span></div></div>
+
+        <div class="row"><span class="check">&middot;</span><div><b>Alterations moved without anyone aiming at it.</b>
+        <span class="s">We held alterations back on purpose for later. Even so, your repaired alterations page
+        is now a source when brides ask who does wedding dress alterations in Denver, 4 times out of 12
+        (it was 0). We are not counting that as a result of this project, but it means the alterations work
+        coming up starts from a better place.</span></div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">What we are tracking, and how</p>
+    <div class="card">
+
+      <!-- FRAME:two-doors -->
+      <div class="watch" style="padding-top:16px;">
+        <p><strong>There are two different doors into your atelier, and they no longer open together.</strong></p>
+        <p>For years, being found meant one thing: showing up high in Google&rsquo;s list of links. That
+        still matters, and many brides still search that way.</p>
+        <p>But more and more brides never see that list. They ask an assistant like ChatGPT a question in
+        plain words and get one answer back, with a few dressmakers <strong>named</strong> in it. Being named in
+        that answer is a different thing from sitting high in Google&rsquo;s list, and the two have come apart.
+        Doing well at one does not carry you in the other.</p>
+        <p>So this page asks two questions. <em>Do assistants name you and use your website?</em> And
+        <em>where do you sit in Google&rsquo;s list?</em> Right now the first door is opening for you and the
+        second has not moved, which is normal at this stage.</p>
+      </div>
+      <!-- /FRAME -->
+
+      <p class="lead" style="padding-top:8px;"><strong>The words used here, in plain terms.</strong>
+      Being <strong>named</strong> means an assistant mentions you anywhere in its answer. Being a
+      <strong>source</strong> means it read your own website to write that answer, which is stronger,
+      because then it repeats your words and your price, not someone else&rsquo;s. A <strong>listing</strong>
+      is one time your page appeared in somebody&rsquo;s Google results. Your <strong>spot</strong> is how far
+      down that list you were; 1st to 10th is the first page. A <strong>click from Google</strong> is somebody
+      seeing your listing and choosing to open it.</p>
+
+      <p class="lead" style="padding-top:12px;"><strong>Door one: AI assistants.</strong> The same 23 bride
+      questions, asked of three assistants, twice each, on 4 September and again on 2 December.</p>
+      <div class="tablewrap">
+      <table class="mtable">
+        <tr><th>The bride&rsquo;s question</th><th>4 Sept</th><th>2 Dec</th></tr>
+        <tr><td>Where can I get a custom wedding dress made in Denver?</td><td class="v">Named, not a source</td><td class="v win">Your page is the source</td></tr>
+        <tr><td>A Denver atelier that makes made-to-measure gowns</td><td class="v">Not named</td><td class="v win">Your page is the source</td></tr>
+        <tr><td>Gowns made to a bride&rsquo;s own measurements near Denver</td><td class="v">Not named</td><td class="v win">Your page is the source</td></tr>
+        <tr><td>Restyling my mother&rsquo;s wedding dress in Denver</td><td class="v">Not named</td><td class="v win">Your page is the source</td></tr>
+        <tr><td>A custom dress under $5,000 in Denver</td><td class="v">Not named</td><td class="v win">Listed first, at $4,500</td></tr>
+        <tr><td>A very personal one-on-one design experience</td><td class="v">Named, not a source</td><td class="v win">&ldquo;Start with Marie-Margot Couture&rdquo;</td></tr>
+        <tr><td>A custom dress under $3,000 in Denver</td><td class="v">Recommended, at the old $2,500</td><td class="v">Named as above that budget, at $4,500</td></tr>
+        <tr><td>Made-to-measure vs a designer gown plus alterations</td><td class="v">Not named</td><td class="v">Not named yet</td></tr>
+        <tr><td>Comparison group: five bridal questions we did not write for</td><td class="v">0 of 30</td><td class="v">0 of 30</td></tr>
+      </table>
+      </div>
+
+      <p class="lead" style="padding-top:16px;"><strong>Door two: Google&rsquo;s list.</strong> Your whole
+      site, the 70 days since the new gown page went live, against the same stretch before it and the
+      same dates last year.</p>
+      <div class="tablewrap">
+      <table class="mtable">
+        <tr><th>&nbsp;</th><th>Same dates, 2025</th><th>70 days before</th><th>70 days since</th></tr>
+        <tr><td>Times your pages appeared in Google (listings)</td><td class="v">1,435</td><td class="v">1,496</td><td class="v">1,504</td></tr>
+        <tr><td>Clicks from Google</td><td class="v">57</td><td class="v">50</td><td class="v">41</td></tr>
+      </table>
+      </div>
+      <!-- CAVEAT:click-attribution --><div class="note">Two honest limits on that table. First, Google has
+      held level and clicks dipped a little, so we are not claiming a Google result yet; the page-by-page
+      read on 23 December is the fairer test, because your gown page moved to a new address in September
+      and Google counts the old and new addresses separately. Second, this table only sees Google. When an
+      assistant names you and a bride then types your name or goes straight to your site, Google never
+      counts that visit at all. Nobody can measure that precisely, and anyone who says they can is guessing.
+      It means the effect of being named is likely larger than any number here shows, not smaller.</div><!-- /CAVEAT -->
+    </div>
+  </section>
+
+  <section>
+    <p class="label">What is complete</p>
+    <div class="card">
+      <div class="panel">
+        <div class="row"><span class="check">&#10003;</span><div><b>A fair before picture, taken first.</b>
+        <span class="s">Twenty-three bride questions to three AI assistants, and a check of all 17 pages, on the
+        day we started, before anything changed. It is what makes every comparison on this page honest.</span></div></div>
+        <div class="row"><span class="check">&#10003;</span><div><b>Design Your Own Wedding Gown, rebuilt and live.</b>
+        <span class="s">Your real $4,500 price with veil, your timelines, your process, your FAQ, and Brandi&rsquo;s
+        mother&rsquo;s-gown story. This is the page the assistants now read.</span></div></div>
+        <div class="row"><span class="check">&#10003;</span><div><b>Every page given a proper title and description.</b>
+        <span class="s">From 3 pages with their own title to all 13. Seven old duplicate pages were folded into
+        their replacements, and each old address forwards to the new one, so no link anywhere broke.</span></div></div>
+        <div class="row"><span class="check">&#10003;</span><div><b>Your reviews on your own website.</b>
+        <span class="s">In September an assistant&rsquo;s only source for you was a review page on another
+        company&rsquo;s site. Your brides&rsquo; words now sit on your home page and gown page, where you
+        control them.</span></div></div>
+        <div class="row"><span class="check">&#10003;</span><div><b>The Gown Path Finder.</b>
+        <span class="s">A few taps tell each bride whether she needs a custom gown, a restyle, the collection or
+        alterations, and the timeline that goes with it, including your three-month minimum.</span></div></div>
+        <div class="row"><span class="check">&#10003;</span><div><b>Booking that matches your real calendar.</b>
+        <span class="s">Your booking page now reads your Outlook calendar, so brides cannot book a time you
+        have already given to a fitting.</span></div></div>
+        <div class="row"><span class="check">&#10003;</span><div><b>Business hours corrected.</b>
+        <span class="s">The behind-the-scenes hours assistants read about your atelier now match your real
+        ones.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">What comes next, in your monthly care</p>
+    <div class="card">
+      <div class="panel">
+        <div class="row"><span class="check">1</span><div><b>The made-to-measure answer.</b>
+        <span class="s">Your strongest argument is still missing from every assistant&rsquo;s answer. A short,
+        plain answer on your site, in your words, is the most direct way to change that.</span></div></div>
+        <div class="row"><span class="check">2</span><div><b>The alterations page.</b>
+        <span class="s">Your six-week minimum and what a rush means, so brides ask early instead of going
+        elsewhere.</span></div></div>
+        <div class="row"><span class="check">3</span><div><b>The Wedding Date Checker.</b>
+        <span class="s">A bride enters her date and sees straight away whether she is in time, or should call
+        you first.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Your next moves</p>
+    <div class="card">
+      <div class="progress-head">
+        <span class="t">Two small things, neither urgent</span>
+        <span class="c" id="counter">0 of 2 done</span>
+      </div>
+      <div class="bar"><i id="fill"></i></div>
+      <p class="lead">Check them off as you go; your progress saves on this device.</p>
+      <label class="item"><input type="checkbox" data-id="mm1"><span class="txt"><b>1. Ask your two newest brides how they found you</b><span class="d">One line is enough: Google, ChatGPT or a similar assistant, a friend, or a wedding site. If it was an assistant or Google, it is the clearest result this project could have.</span></span></label>
+      <label class="item"><input type="checkbox" data-id="mm2"><span class="txt"><b>2. If a bride quotes a price or timeline that sounds wrong, tell Andrea</b><span class="d">Assistants now repeat what your site says. If one ever repeats something out of date, it is a quick fix on our side.</span></span></label>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="rp">Red Pin Geek</div>
+    Before picture 4 September 2026 &nbsp;&middot;&nbsp; gown page live 24 September 2026 &nbsp;&middot;&nbsp; 90-day results 2 December 2026 &nbsp;&middot;&nbsp; next update late December
+  </div>
+</div>
+
+<script>
+  (function(){
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input'));
+    var counter = document.getElementById('counter'), fill = document.getElementById('fill');
+    var KEY = 'mm-cmd-v1-';
+    function refresh(){
+      var done = 0;
+      boxes.forEach(function(b){ b.closest('.item').classList.toggle('checked', b.checked); if(b.checked) done++; });
+      counter.textContent = done + ' of ' + boxes.length + ' done';
+      fill.style.width = (boxes.length ? (done/boxes.length*100) : 0) + '%';
+    }
+    boxes.forEach(function(b){
+      var id = KEY + b.getAttribute('data-id');
+      try { if(localStorage.getItem(id) === '1') b.checked = true; } catch(e){}
+      b.addEventListener('change', function(){ try { localStorage.setItem(id, b.checked?'1':'0'); } catch(e){} refresh(); });
+    });
+    refresh();
+  })();
+</script>
+
+</body>
+</html>
